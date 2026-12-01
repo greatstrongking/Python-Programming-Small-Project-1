@@ -12,6 +12,8 @@ The four task links below open the original pages from the lecture. Iris is incl
 | Task #4 · Explain an extension | 27–29; page 26 gives another extension example |
 | Checks and submission | 30                                             |
 
+> The lecture PDFs in `task-sources/` are course material and are not included in this repository; the links only work locally.
+
 ## Run the starter
 
 Open a terminal in `project2-visualization-student`, then run:
