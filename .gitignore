@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# IDE 与操作系统
+.idea/
+.DS_Store
+Thumbs.db
+
+# 课程材料：只留本地，不进仓库
+/course-materials/
+/task-sources/*.pdf
+
+# 报告：单独提交，不入库
+/report/
