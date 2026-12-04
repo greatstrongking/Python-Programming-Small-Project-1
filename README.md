@@ -16,7 +16,7 @@ The four task links below open the original pages from the lecture. Iris is incl
 
 ## Run the starter
 
-Open a terminal in `project2-visualization-student`, then run:
+Open a terminal in the repository root, then run:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -32,6 +32,45 @@ python main.py --completed
 ```
 
 This flag fails if a required plotting call still raises `NotImplementedError`. Inspect the generated figures yourself. Check the axes, colors and explanations against the figures after running it.
+
+## Reproduce this submission
+
+Tested on Python 3.14.3 with numpy 2.4.3, matplotlib 3.11.1, scikit-learn 1.9.0 and Pillow 12.3.0
+(Windows, Matplotlib `Agg` backend). From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python main.py --completed      # Task #1–3: six figures in outputs/, exit code 0
+python replay.py                # Task #4: GIF, keyframes and accuracy curves in outputs/
+python -m pytest tests -q       # four end-to-end checks
+```
+
+`main.py` takes two optional arguments: `--out DIR` (default `outputs/`) and `--completed`
+(returns exit code 1 while any required plotting call still raises `NotImplementedError`).
+`replay.py` takes no arguments; it reads `data/learning_states.npz` and
+`data/learning_history.csv`, rebuilds the same 105/45 split and scaler, and writes
+`outputs/learning_replay.gif`, `outputs/replay_keyframes.png` and `outputs/replay_curves.png`.
+
+Expected artifacts: the six core figures (`logistic_regions`, `logistic_probabilities`,
+`forest_regions`, `forest_probabilities`, `boundary_3d`, `probability_3d`) plus the three replay
+files. On this machine `main.py` takes about 4 s (2.5 s once caches are warm) and `replay.py`
+about 5 s.
+
+Repository layout: `main.py` (supplied data/model pipeline), `tasks.py` (the four plotting
+functions), `replay.py` (Task #4 extension), `data/` (saved states and history), `outputs/`
+(generated figures), `tests/` (end-to-end checks).
+
+## Data and large files
+
+- `data/learning_states.npz` (22 KB) and `data/learning_history.csv` (22 KB) are committed and are
+  the only data the submitted code needs. Nothing large has to be downloaded or placed by hand:
+  there are no model weights or reference arrays outside the repository.
+- `task-sources/*.pdf` (course lecture slides) and `course-materials/` (course zip files) stay
+  local and are listed in `.gitignore`; the links above only work on the original machine.
+- `report/` (LaTeX source, figures and the built PDF) is submitted separately and is git-ignored
+  as well.
+- Code files are capped at 20 KB by the `.githooks/pre-commit` hook (`git config core.hooksPath
+  .githooks`); the current source files are 2.6–9.1 KB.
 
 ## Task #1
 

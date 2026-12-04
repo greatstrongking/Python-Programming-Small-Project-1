@@ -100,6 +100,9 @@ def plot_boundary_3d(ax, model, X, y):
     x2 = np.linspace(X[:, 0].min() - pad, X[:, 0].max() + pad, 30)
     x3 = np.linspace(X[:, 1].min() - pad, X[:, 1].max() + pad, 30)
     g2, g3 = np.meshgrid(x2, x3)
+    if abs(coef[2]) < 1e-12:
+        raise ValueError("petal width has a zero coefficient: the plane is "
+                         "parallel to the x4 axis and cannot be solved for it")
     g4 = -(intercept + coef[0] * g2 + coef[1] * g3) / coef[2]
     # Draw only the part of the plane inside the plotted petal-width range.
     z_lo, z_hi = X[:, 2].min() - pad, X[:, 2].max() + pad
