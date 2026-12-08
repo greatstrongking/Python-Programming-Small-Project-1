@@ -27,15 +27,15 @@ REPLAY_OUTPUTS = ("learning_replay.gif", "replay_keyframes.png", "replay_curves.
 
 
 def _run(script, *args):
-    """Run a script with output to a file (piped stdio is unavailable in the sandbox)."""
-    with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as log:
-        result = subprocess.run(
-            [sys.executable, str(ROOT / script), *args],
-            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, timeout=180,
-        )
-        log.seek(0)
-        output = log.read()
-    return result.returncode, output
+    """Run a script, sending its output to a normal file (pipes/temp handles can fail here)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        log = Path(tmp) / "output.log"
+        with open(log, "w", encoding="utf-8") as handle:
+            result = subprocess.run(
+                [sys.executable, str(ROOT / script), *args],
+                cwd=ROOT, stdout=handle, stderr=subprocess.STDOUT, timeout=180,
+            )
+        return result.returncode, log.read_text(encoding="utf-8", errors="replace")
 
 
 def test_main_completed_writes_six_readable_figures():

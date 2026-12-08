@@ -16,3 +16,13 @@ Thumbs.db
 
 # 报告：单独提交，不入库
 /report/
+
+# 运行产物：由 main.py / replay.py 重新生成
+/outputs/
+
+# 本地工作文档与工具：不进仓库
+/AGENTS.md
+/决策记录.md
+/实验报告草稿.md
+/证据清单.md
+/.githooks/

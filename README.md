@@ -57,8 +57,9 @@ files. On this machine `main.py` takes about 4 s (2.5 s once caches are warm) an
 about 5 s.
 
 Repository layout: `main.py` (supplied data/model pipeline), `tasks.py` (the four plotting
-functions), `replay.py` (Task #4 extension), `data/` (saved states and history), `outputs/`
-(generated figures), `tests/` (end-to-end checks).
+functions), `replay.py` (Task #4 extension), `data/` (saved states and history), `tests/`
+(end-to-end checks) and `TEST_RESULTS.md` (latest run). `outputs/` is created by the scripts at
+run time and is not committed.
 
 ## Data and large files
 
@@ -69,8 +70,8 @@ functions), `replay.py` (Task #4 extension), `data/` (saved states and history),
   local and are listed in `.gitignore`; the links above only work on the original machine.
 - `report/` (LaTeX source, figures and the built PDF) is submitted separately and is git-ignored
   as well.
-- Code files are capped at 20 KB by the `.githooks/pre-commit` hook (`git config core.hooksPath
-  .githooks`); the current source files are 2.6–9.1 KB.
+- The repository keeps only the source, `requirements.txt`, the two data files, the tests and
+  `TEST_RESULTS.md`; the figures in `outputs/` are recreated by the commands above.
 
 ## Task #1
 
