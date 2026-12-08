@@ -6,12 +6,20 @@
 ## 端到端测试
 
 ```bash
-python -m pytest tests -q
+python -m pytest tests -q --durations=0
 ```
 
 ```
-4 passed in 9.09s
+4 passed in 9.34s
 ```
+
+| 测试 | 在测什么 | 耗时 |
+| --- | --- | --- |
+| `test_replay_writes_its_outputs` | 跑通 `replay.py`，写出 GIF、关键帧、曲线三件产物 | 5.63 s |
+| `test_main_completed_writes_six_readable_figures` | 跑通 `main.py --completed`，6 张图非空白 | 2.72 s |
+| `test_replay_reproduces_recorded_history` | 301 轮回放与 `learning_history.csv` 逐位一致 | 0.74 s |
+| `test_boundary_reports_zero_petal_width_coefficient` | $x_4$ 系数为 0 时抛 `ValueError` | 0.19 s |
+| 合计 | | 9.34 s（含解释器启动的墙钟 10.35 s） |
 
 覆盖的行为：六张核心图产出且不是空白图、301 轮回放与 `data/learning_history.csv`
 逐位一致、回放三件产物存在、平面 $x_4$ 系数为 0 时 `plot_boundary_3d` 抛 `ValueError`。
