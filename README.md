@@ -53,8 +53,8 @@ python -m pytest tests -q       # four end-to-end checks
 
 Expected artifacts: the six core figures (`logistic_regions`, `logistic_probabilities`,
 `forest_regions`, `forest_probabilities`, `boundary_3d`, `probability_3d`) plus the three replay
-files. On this machine `main.py` takes about 4 s (2.5 s once caches are warm) and `replay.py`
-about 5 s.
+files. On this machine `main.py` takes about 4 s (2.4 s once caches are warm) and `replay.py`
+about 6 s.
 
 Repository layout: `main.py` (supplied data/model pipeline), `tasks.py` (the four plotting
 functions), `replay.py` (Task #4 extension), `data/` (saved states and history), `tests/`
