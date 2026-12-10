@@ -23,13 +23,14 @@ PETAL_WIDTH = "Petal width $x_4$ (cm)"
 SEPAL_WIDTH = "Sepal width $x_2$ (cm)"
 
 
-def _flower_handles(names=SPECIES):
-    """Legend handles for observed flowers, shared by the 2D and 3D plots."""
+def _flower_handles(names=SPECIES, ids=None):
+    """Legend handles for observed flowers, coloured by class id (not list index)."""
+    ids = range(len(names)) if ids is None else ids
     return [
         Line2D([], [], linestyle="", marker="o", markersize=6,
-               markerfacecolor=CLASS_COLORS[k], markeredgecolor="#333333",
+               markerfacecolor=CLASS_COLORS[class_id], markeredgecolor="#333333",
                label=name)
-        for k, name in enumerate(names)
+        for class_id, name in zip(ids, names)
     ]
 
 
@@ -110,7 +111,7 @@ def plot_boundary_3d(ax, model, X, y):
 
     ax.plot_surface(g2, g3, g4, color="#9e9e9e", alpha=0.45,
                     linewidth=0, antialiased=True, shade=True, zorder=1)
-    for k, cls in enumerate(classes):
+    for cls in classes:
         mask = y == cls
         ax.scatter(X[mask, 0], X[mask, 1], X[mask, 2], s=26,
                    c=CLASS_COLORS[cls], edgecolors="#333333", linewidths=0.35,
@@ -124,7 +125,7 @@ def plot_boundary_3d(ax, model, X, y):
     ax.tick_params(labelsize=9)
     ax.set_title(r"Decision plane at $P(\mathrm{%s}) = 0.5$" % names[-1],
                  fontsize=13)
-    ax.legend(handles=_flower_handles(names), loc="upper left", fontsize=9)
+    ax.legend(handles=_flower_handles(names, classes), loc="upper left", fontsize=9)
     ax.view_init(elev=18, azim=-42)
     ax.set_box_aspect((1.0, 1.0, 0.85))
     equation = (f"${coef[0]:+.2f}\\,x_2 {coef[1]:+.2f}\\,x_3 "
@@ -155,7 +156,7 @@ def plot_probability_3d(ax, model, X, y):
                          c=probability, cmap="viridis", vmin=0.0, vmax=1.0,
                          s=9, alpha=0.22, linewidths=0, depthshade=False)
     markers = ("o", "^", "s")
-    for k, cls in enumerate(classes):
+    for cls in classes:
         mask = y == cls
         ax.scatter(X[mask, 0], X[mask, 1], X[mask, 2], s=32,
                    facecolors="none", edgecolors=CLASS_COLORS[cls],
@@ -174,7 +175,7 @@ def plot_probability_3d(ax, model, X, y):
     ax.tick_params(labelsize=9)
     ax.set_title(r"Model probability $P(\mathrm{%s})$ on a 3D probe grid" % target,
                  fontsize=13)
-    handles = _flower_handles(names)
+    handles = _flower_handles(names, classes)
     for handle, marker in zip(handles, markers):
         handle.set_marker(marker)
         handle.set_markerfacecolor("none")

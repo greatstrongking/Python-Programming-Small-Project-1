@@ -82,7 +82,7 @@ def check_history(weights, biases, scaler, X, y, train, val, history):
                         for e in range(len(history))])
     diff = max(np.abs(got_train - expected_train).max(),
                np.abs(got_val - expected_val).max())
-    print(f"history check: 301 epochs, max accuracy difference {diff:.2e}")
+    print(f"history check: {len(history)} epochs, max accuracy difference {diff:.2e}")
     if diff > 1e-6:
         raise SystemExit("saved states do not reproduce learning_history.csv")
     return got_train, got_val
